@@ -1,0 +1,19 @@
+---
+galaxy_info:
+  role_name: ludus_bridge_promisq
+  author: dotknewt
+  description: Configure a single-node Ludus range bridge on its Proxmox host.
+  license: AGPL-3.0-or-later
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Debian
+      versions: [bullseye, bookworm]
+  galaxy_tags:
+    - linux
+    - bridge
+    - networking
+    - monitoring
+    - ludus
+    - lab
+dependencies: []
+collections: []

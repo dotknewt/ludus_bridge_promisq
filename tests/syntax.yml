@@ -1,0 +1,6 @@
+---
+- name: Syntax-check ludus_bridge_promisq
+  hosts: guest
+  gather_facts: false
+  roles:
+    - role: dotknewt.ludus_bridge_promisq
