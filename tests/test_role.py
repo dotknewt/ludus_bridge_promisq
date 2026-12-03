@@ -208,8 +208,8 @@ def test_hook_only_changes_matching_iface_and_propagates_errors(tmp_path: Path) 
 def test_nondefault_state_converges_and_second_run_is_idempotent(tmp_path: Path) -> None:
     fixture = make_fixture(tmp_path, ageing_centiseconds=0, promiscuous=True)
     variables = {
-        "ludus_configure_bridge_promiscuous": False,
-        "ludus_configure_bridge_ageing_time": 3000,
+        "ludus_bridge_promisq_promiscuous": False,
+        "ludus_bridge_promisq_ageing_time": 3000,
     }
 
     first = run_role(tmp_path, fixture, variables=variables)
@@ -251,10 +251,10 @@ def test_nondefault_state_converges_and_second_run_is_idempotent(tmp_path: Path)
 @pytest.mark.parametrize(
     "variables",
     [
-        {"ludus_configure_bridge_promiscuous": "false"},
-        {"ludus_configure_bridge_ageing_time": True},
-        {"ludus_configure_bridge_ageing_time": -1},
-        {"ludus_configure_bridge_ageing_time": 4_294_967_296},
+        {"ludus_bridge_promisq_promiscuous": "false"},
+        {"ludus_bridge_promisq_ageing_time": True},
+        {"ludus_bridge_promisq_ageing_time": -1},
+        {"ludus_bridge_promisq_ageing_time": 4_294_967_296},
     ],
 )
 def test_invalid_public_values_are_rejected(tmp_path: Path, variables: dict[str, object]) -> None:
@@ -263,7 +263,7 @@ def test_invalid_public_values_are_rejected(tmp_path: Path, variables: dict[str,
     result = run_role(tmp_path, fixture, variables=variables)
 
     assert result.returncode != 0
-    assert "ludus_configure_bridge_" in result.stdout + result.stderr
+    assert "ludus_bridge_promisq_" in result.stdout + result.stderr
     assert calls(fixture) == []
 
 

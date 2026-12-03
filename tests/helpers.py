@@ -134,13 +134,13 @@ def run_role(
     values: dict[str, Any] = {
         "range_second_octet": 2,
         "ludus_cluster_mode": False,
-        "_ludus_configure_bridge_ip_command": str(fixture["ip"]),
-        "_ludus_configure_bridge_ifquery_command": str(fixture["ifquery"]),
-        "_ludus_configure_bridge_id_command": str(fixture["id"]),
-        "_ludus_configure_bridge_ifupdown2_config_path": str(fixture["config"]),
-        "_ludus_configure_bridge_hook_dir": str(fixture["hook_dir"]),
-        "_ludus_configure_bridge_hook_owner": __import__("pwd").getpwuid(os.getuid()).pw_name,
-        "_ludus_configure_bridge_hook_group": __import__("grp").getgrgid(os.getgid()).gr_name,
+        "_ludus_bridge_promisq_ip_command": str(fixture["ip"]),
+        "_ludus_bridge_promisq_ifquery_command": str(fixture["ifquery"]),
+        "_ludus_bridge_promisq_id_command": str(fixture["id"]),
+        "_ludus_bridge_promisq_ifupdown2_config_path": str(fixture["config"]),
+        "_ludus_bridge_promisq_hook_dir": str(fixture["hook_dir"]),
+        "_ludus_bridge_promisq_hook_owner": __import__("pwd").getpwuid(os.getuid()).pw_name,
+        "_ludus_bridge_promisq_hook_group": __import__("grp").getgrgid(os.getgid()).gr_name,
         "ansible_become_exe": str(fixture["sudo"]),
         "ansible_become_flags": "",
     }
@@ -171,7 +171,7 @@ def run_role(
         "  hosts: guest\n"
         "  gather_facts: false\n"
         "  roles:\n"
-        "    - role: ludus_configure_bridge\n",
+        "    - role: ludus_bridge_promisq\n",
         encoding="utf-8",
     )
     extra_vars = tmp_path / "vars.json"

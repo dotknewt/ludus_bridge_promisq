@@ -13,7 +13,7 @@ Configure a single-node Ludus range bridge on its Proxmox host.
 roles:
   - name: dotknewt.ludus_bridge_promisq
     src: https://github.com/dotknewt/ludus_bridge_promisq
-    version: 1.1.0
+    version: 2.0.0
 ```
 
 ## Range Config
@@ -22,20 +22,22 @@ roles:
 roles:
   - dotknewt.ludus_bridge_promisq
 role_vars:
-  ludus_configure_bridge_promiscuous: true
-  ludus_configure_bridge_ageing_time: 0
+  ludus_bridge_promisq_promiscuous: true
+  ludus_bridge_promisq_ageing_time: 0
 ```
 
 ## Variables
 
 | Name | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `ludus_configure_bridge_promiscuous` | bool | `true` | no | Enable promiscuous mode on the selected range bridge. |
-| `ludus_configure_bridge_ageing_time` | int | `0` | no | Bridge forwarding database ageing time in centiseconds, from 0-4294967295. |
+| `ludus_bridge_promisq_promiscuous` | bool | `true` | no | Enable promiscuous mode on the selected range bridge. |
+| `ludus_bridge_promisq_ageing_time` | int | `0` | no | Bridge forwarding database ageing time in centiseconds, from 0-4294967295. |
 
 <!-- END ROLE STANDARD -->
 
 ## Additional information
+
+This 2.0.0 release keeps the `ludus_bridge_promisq` identity and prefixes its public variables with `ludus_bridge_promisq_`.
 
 Configures packet-observation behavior on the existing private Linux bridge for
 one Ludus 2.x range. This repository is the role source root; its
@@ -145,8 +147,8 @@ uses `set -eu` so command errors fail the hook.
 roles:
   - dotknewt.ludus_bridge_promisq
 role_vars:
-  ludus_configure_bridge_promiscuous: false
-  ludus_configure_bridge_ageing_time: 3000
+  ludus_bridge_promisq_promiscuous: false
+  ludus_bridge_promisq_ageing_time: 3000
 ```
 
 `roles` and `role_vars` are sibling VM properties in a Ludus range

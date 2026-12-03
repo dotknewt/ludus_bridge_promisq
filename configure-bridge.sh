@@ -111,7 +111,7 @@ become_args=()
 if ((EUID != 0)); then
     become_args=(-K)
 fi
-extra_vars=$(printf '{"range_second_octet": %d, "ludus_configure_bridge_promiscuous": %s, "ludus_configure_bridge_ageing_time": 0}' \
+extra_vars=$(printf '{"range_second_octet": %d, "ludus_bridge_promisq_promiscuous": %s, "ludus_bridge_promisq_ageing_time": 0}' \
     "$allocation" "$promiscuous")
 
 exec "$(command -v ansible-playbook)" "${become_args[@]}" \

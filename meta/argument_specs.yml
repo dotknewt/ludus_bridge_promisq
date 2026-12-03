@@ -3,12 +3,12 @@ argument_specs:
   main:
     short_description: Configure a single-node Ludus range bridge on its Proxmox host.
     options:
-      ludus_configure_bridge_promiscuous:
+      ludus_bridge_promisq_promiscuous:
         type: bool
         required: false
         default: true
         description: Enable promiscuous mode on the selected range bridge.
-      ludus_configure_bridge_ageing_time:
+      ludus_bridge_promisq_ageing_time:
         type: int
         required: false
         default: 0

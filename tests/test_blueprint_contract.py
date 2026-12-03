@@ -39,10 +39,10 @@ def test_readme_example_uses_ludus_sibling_role_properties() -> None:
     example = yaml.safe_load(_fenced_block(readme, "Example range role assignment", "yaml"))
 
     assert example == {
-        "roles": ["ludus_configure_bridge"],
+        "roles": ["ludus_bridge_promisq"],
         "role_vars": {
-            "ludus_configure_bridge_promiscuous": False,
-            "ludus_configure_bridge_ageing_time": 3000,
+            "ludus_bridge_promisq_promiscuous": False,
+            "ludus_bridge_promisq_ageing_time": 3000,
         },
     }
     assert set(example) <= {"roles", "role_vars"}
