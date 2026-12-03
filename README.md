@@ -13,7 +13,6 @@ Configure a single-node Ludus range bridge on its Proxmox host.
 roles:
   - name: dotknewt.ludus_bridge_promisq
     src: https://github.com/dotknewt/ludus_bridge_promisq
-    version: 2.0.0
 ```
 
 ## Range Config
