@@ -3,4 +3,4 @@
   hosts: guest
   gather_facts: false
   roles:
-    - role: dotknewt.ludus_bridge_promisq
+    - role: '{{ playbook_dir | dirname }}'
